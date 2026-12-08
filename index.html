@@ -15,11 +15,19 @@
 		#fps { position: fixed; top: 10px; left: 12px; z-index: 50; font: 500 12px/1.2 'JetBrains Mono', ui-monospace, monospace;
 			color: #e8f6ff; background: rgba(8, 14, 22, 0.55); padding: 5px 9px; border-radius: 6px; pointer-events: none;
 			backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); letter-spacing: 0.02em; }
+		/* назад у будинок (web.ibotz.space/house): вкладку, відкриту будинком, закриває; інакше — перехід */
+		#home { position: fixed; top: 12px; right: 12px; z-index: 1001; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px;
+			color: #e8f6ff; background: rgba(8, 14, 22, 0.55); border: 1px solid rgba(120, 220, 210, 0.45); text-decoration: none; opacity: 0.8;
+			backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.2s; }
+		#home:hover { opacity: 1; }
+		#home svg { width: 18px; height: 18px; }
+		body:has(#loader.tw-hidden):not(:has(.tw-start.is-on)) #home { display: none; } /* у грі — кнопка в правій панелі іконок; ця — на завантаженні, стартовому екрані чи при помилці */
 	</style>
 </head>
 <body>
 	<div id="app"></div>
 	<div id="fps">-- fps</div>
+	<a id="home" href="../house/" title="Назад у будинок" aria-label="Назад у будинок" onclick="if(history.length<2&&/\/house\//.test(document.referrer)){window.close();if(window.closed)return false}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></a>
 	<div id="loader" role="status" aria-live="polite" aria-label="Loading Tidewater">
 		<img class="loader-art" src="ui/keyart-720.jpg" srcset="ui/keyart-720.jpg 1280w, ui/keyart.jpg 2560w" sizes="100vw" alt="" decoding="async" fetchpriority="high" onload="this.classList.add('is-in')" />
 		<div class="loader-scrim"></div>

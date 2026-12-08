@@ -14,6 +14,7 @@ const PATHS = {
 	gauge: '<path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 13.5 3.5-4"/><circle cx="12" cy="13.5" r="1.2"/>',
 
 	// chrome
+	home: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>',
 	'chevron-down': '<path d="m6 9 6 6 6-6"/>',
 	'chevron-right': '<path d="m9 6 6 6-6 6"/>',
 	'chevron-left': '<path d="m15 6-6 6 6 6"/>',
