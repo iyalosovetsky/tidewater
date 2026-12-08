@@ -15,13 +15,17 @@
 		#fps { position: fixed; top: 10px; left: 12px; z-index: 50; font: 500 12px/1.2 'JetBrains Mono', ui-monospace, monospace;
 			color: #e8f6ff; background: rgba(8, 14, 22, 0.55); padding: 5px 9px; border-radius: 6px; pointer-events: none;
 			backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); letter-spacing: 0.02em; }
-		/* назад у будинок (web.ibotz.space/house): вкладку, відкриту будинком, закриває; інакше — перехід */
-		#home { position: fixed; top: 12px; right: 12px; z-index: 1001; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px;
-			color: #e8f6ff; background: rgba(8, 14, 22, 0.55); border: 1px solid rgba(120, 220, 210, 0.45); text-decoration: none; opacity: 0.8;
-			backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.2s; }
+		/* назад у будинок (web.ibotz.space/house) — завжди праворуч угорі: вкладку, відкриту будинком, закриває; інакше — перехід.
+		   Плашка «$ / Cooler» стоїть лівіше на ширину кнопки; з відкритою панеллю налаштувань обидві відсуваються від неї. */
+		#home { position: fixed; top: var(--tw-edge, 16px); right: var(--tw-edge, 16px); z-index: 1001; box-sizing: border-box;
+			width: calc(36 * var(--tw-u, 1px)); height: calc(36 * var(--tw-u, 1px)); display: grid; place-items: center; border-radius: 999px;
+			color: #e8f6ff; background: rgba(8, 14, 22, 0.55); border: 1px solid rgba(120, 220, 210, 0.45); text-decoration: none; opacity: 0.85;
+			backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.2s, right 0.3s; }
 		#home:hover { opacity: 1; }
-		#home svg { width: 18px; height: 18px; }
-		body:has(#loader.tw-hidden):not(:has(.tw-start.is-on)) #home { display: none; } /* у грі — кнопка в правій панелі іконок; ця — на завантаженні, стартовому екрані чи при помилці */
+		#home svg { width: 45%; height: 45%; }
+		body:has(.tw-root[data-panel='open']) #home { right: calc(var(--tw-panel-w) + 2 * var(--tw-3)); }
+		body .gm-purse { right: calc(var(--tw-edge) + 36 * var(--tw-u) + var(--tw-2)); }
+		body .tw-root[data-panel='open'] .gm-purse { right: calc(var(--tw-panel-w) + 2 * var(--tw-3) + 36 * var(--tw-u) + var(--tw-2)); }
 	</style>
 </head>
 <body>

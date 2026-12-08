@@ -2113,13 +2113,7 @@ export class UI {
 		this.railTabs = h( 'div', 'tw-rail-tabs' );
 		const help = h( 'button', 'tw-rail-btn', { type: 'button', 'aria-label': 'Controls', 'data-tip': 'Controls (F1)', 'data-tip-side': 'left', html: icon( 'help' ) } );
 		help.addEventListener( 'click', () => this.toggleHelp() );
-		// назад у будинок (web.ibotz.space/house): вкладку, відкриту будинком, закриває — будинок лишився відкритим; інакше — перехід
-		const home = h( 'button', 'tw-rail-btn', { type: 'button', 'aria-label': 'Назад у будинок', 'data-tip': 'Назад у будинок', 'data-tip-side': 'left', html: icon( 'home' ) } );
-		home.addEventListener( 'click', () => {
-			if ( history.length < 2 && /\/house\//.test( document.referrer ) ) { window.close(); if ( window.closed ) return; }
-			location.href = '../house/';
-		} );
-		rail.append( open, h( 'span', 'tw-rail-sep' ), this.railTabs, h( 'span', 'tw-rail-sep' ), help, home );
+		rail.append( open, h( 'span', 'tw-rail-sep' ), this.railTabs, h( 'span', 'tw-rail-sep' ), help );
 
 		this.root.append( rail, panel );
 
